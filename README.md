@@ -21,7 +21,7 @@ Prints a **key ticket** for an appointment ([redmine_qbo_calendar](https://githu
 * **QR code:** opens the appointment; with redmine_qbo_vehicles it opens the vehicle, or, when the appointment has none yet, adds one for the customer that becomes the appointment's vehicle.
 * **When it was printed**, small at the bottom.
 
-**Print key ticket** is in the appointment page's top-right actions. The dialog shows the ticket exactly as it will print (black and white, 72mm wide), then follows it until it's printed, like the Print label dialog.
+**Print key ticket** is in the appointment page's top-right actions, and at the bottom of the appointment's tooltip on the calendar (redmine_qbo_calendar's `:view_customer_appointments_tooltip_actions` hook, 2026.12.0 or later). The dialog shows the ticket exactly as it will print (black and white, 72mm wide), then follows it until it's printed, like the Print label dialog.
 
 <br clear="right">
 

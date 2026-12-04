@@ -29,6 +29,20 @@ class KeyTicketsTest < Redmine::IntegrationTest
     assert_match(/qrcode[^"]*\.js/, response.body)
   end
 
+  def test_the_calendar_tooltip_has_print_key_ticket
+    allow(:view_calendar)
+    log_user('jsmith', 'jsmith')
+    date = @appointment.start_date
+    get '/issues/calendar', params: { year: date.year, month: date.month }
+    assert_response :success
+    assert_select ".tip .buttons a.qbo-ticket-print-link[href=?]", "/key_tickets/new?appointment_id=#{@appointment.id}"
+    assert_match(/qbo_tickets[^"]*\.js/, response.body)
+
+    Role.find(1).remove_permission!(:print_key_tickets)
+    get '/issues/calendar', params: { year: date.year, month: date.month }
+    assert_select 'a.qbo-ticket-print-link', 0
+  end
+
   def test_no_link_without_a_receipt_printer_or_the_permission
     log_user('jsmith', 'jsmith')
     @printer.update!(active: false)
