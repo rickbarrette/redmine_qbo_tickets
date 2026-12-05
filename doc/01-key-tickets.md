@@ -1,6 +1,6 @@
 # Key tickets
 
-A key ticket goes in the key folder when the customer drops off. It replaces the sticky note and names the keys while they wait.
+A key ticket goes in the ORANGE job ticket holder with the keys when the customer drops off. It names the keys while they wait and has the intake checks to fill in. Check-in itself is set out in [Vehicle Intake](sop:Vehicle%20Intake).
 
 ## Printing one
 

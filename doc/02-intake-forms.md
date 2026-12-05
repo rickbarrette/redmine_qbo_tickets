@@ -1,6 +1,6 @@
 # Vehicle intake forms
 
-For a vehicle dropped off **without an appointment**, print an intake form for the key folder.
+For a vehicle dropped off **without an appointment**, print an intake form to go in the ORANGE job ticket holder with the keys.
 
 1. Open the customer. With vehicles installed, tick the vehicle in their list first.
 2. Click **Print intake form**.
