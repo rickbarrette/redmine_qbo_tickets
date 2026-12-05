@@ -13,6 +13,7 @@ module RedmineQboTickets
   def self.setup
     # Hooks
     RedmineQboTickets::Hooks::ViewHookListener
+    RedmineQboTickets::Hooks::DocsHookListener
 
     Rails.configuration.to_prepare do
       ApplicationController.prepend_view_path(File.expand_path('../app/views', __dir__))

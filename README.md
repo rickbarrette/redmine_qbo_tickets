@@ -61,6 +61,10 @@ The browser draws the ticket and sends the picture to a **receipt printer** set 
 
 Made for the Star TSP143IIILAN (TSP100III series, 80mm paper).
 
+## Staff guide
+
+A how-to guide for shop staff is in [doc/](doc/). With a redmine_qbo newer than 2026.12.0, redmine_qbo's `{{qbo_doc_index}}` wiki macro lists its pages with redmine_qbo's own, and each opens in the project's wiki.
+
 ## Requirements
 
 * Redmine 7
