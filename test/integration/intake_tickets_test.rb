@@ -30,6 +30,22 @@ class IntakeTicketsTest < Redmine::IntegrationTest
     assert_match(/qrcode[^"]*\.js/, response.body)
   end
 
+  def test_the_add_vehicle_qr_dialog_prints_the_intake_form
+    skip 'redmine_qbo_vehicles is not installed' unless Redmine::Plugin.installed?(:redmine_qbo_vehicles)
+
+    allow(:view_vehicles, :add_vehicles)
+    log_user('jsmith', 'jsmith')
+    get "/customers/#{@customer.id}"
+    # For a new vehicle, so nothing ticked on the page is added to it
+    assert_select '#vehicles-add-qr .vehicles-add-qr-actions a.qbo-ticket-intake-link[href=?][data-remote=true]',
+                  "/intake_tickets/new?customer_id=#{@customer.id}"
+    assert_select '#vehicles-add-qr a.qbo-ticket-intake-link[data-ticked-params]', 0
+
+    @printer.update!(active: false)
+    get "/customers/#{@customer.id}"
+    assert_select '#vehicles-add-qr .vehicles-add-qr-actions', 0
+  end
+
   def test_no_link_without_the_permission_or_a_receipt_printer
     log_user('jsmith', 'jsmith')
     Role.find(1).remove_permission!(:print_key_tickets)

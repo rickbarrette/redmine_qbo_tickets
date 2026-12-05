@@ -11,7 +11,8 @@
 module RedmineQboTickets
   module Hooks
     # "Print key ticket" and "Print reminder" in an appointment's top-right actions, "Print key ticket" in the
-    # calendar's appointment tooltip, and "Print intake form" in a customer's (the links add the dialog's script and styles to the page, ticket_hooks/assets)
+    # calendar's appointment tooltip, and "Print intake form" in a customer's and in redmine_qbo_vehicles' add-vehicle
+    # QR code dialog (the links add the dialog's script and styles to the page, ticket_hooks/assets)
     class ViewHookListener < Redmine::Hook::ViewListener
       # redmine_qbo_calendar's :view_customer_appointments_show_contextual
       def view_customer_appointments_show_contextual(context = {})
@@ -40,6 +41,15 @@ module RedmineQboTickets
         return '' if customer.nil? || !RedmineQboTickets.intake_available?
 
         context[:hook_caller].render(partial: 'ticket_hooks/intake_link', locals: { customer: customer })
+      end
+
+      # redmine_qbo_vehicles' :view_vehicles_add_qr_actions: the customer's intake form, which prints the same
+      # add-vehicle QR code (no vehicle, so nothing ticked on the customer page is added to it)
+      def view_vehicles_add_qr_actions(context = {})
+        customer = context[:customer]
+        return '' if customer.nil? || !RedmineQboTickets.intake_available?
+
+        context[:hook_caller].render(partial: 'ticket_hooks/intake_link', locals: { customer: customer, ticked: false })
       end
     end
   end
