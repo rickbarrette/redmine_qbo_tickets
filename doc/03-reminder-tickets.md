@@ -8,7 +8,7 @@ Click **Print reminder**, next to Print key ticket in the same dialog.
 
 * The shop's logo, name, address, phone and website.
 * The day, date and time in big letters.
-* The customer, the job, the estimate number and, for longer jobs, how long to plan on. With vehicles installed, the vehicle too.
+* The customer, the job, the estimate number and, for longer jobs, how long to plan on.
 * The shop's message, for example how to reschedule.
 * A QR code the customer can scan with their phone's camera to add the appointment to their calendar.
 

@@ -1,6 +1,6 @@
 # Key tickets
 
-A key ticket goes in the ORANGE job ticket holder with the keys when the customer drops off. It names the keys while they wait and has the intake checks to fill in. Check-in itself is set out in [Vehicle Intake](sop:Vehicle%20Intake).
+A key ticket is printed for an appointment when the customer drops off, and stays with the keys. It names the keys while they wait, and has the intake checks to fill in.
 
 ## Printing one
 
@@ -9,11 +9,11 @@ Click **Print key ticket** in the appointment page's top-right actions, or at th
 ## What's on it
 
 * The customer's **last name** in big letters, with the appointment's day and time, so it can be read above the edge of the folder.
-* The customer, phone, estimate (E1234), work order (W1234, once there is one), technician and the job. With vehicles installed, the vehicle too.
+* The customer, phone, estimate (E1234), work order (W1234, once there is one), technician and the job.
 * **NOTES**: the appointment's description.
 * **Intake** checks, such as mileage and warning lights. Yes/no checks have both a **Yes** and a **No** box, so an empty box is never mistaken for "no". If the work order already has an answer, it's printed instead.
 * Lines for handwritten intake notes.
-* A **QR code** that opens the appointment. With vehicles installed, it opens the vehicle, or adds one for the customer if the appointment doesn't have one yet.
+* A **QR code** that opens the appointment.
 
 ## Nothing printed?
 
