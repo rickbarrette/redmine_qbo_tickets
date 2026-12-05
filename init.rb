@@ -11,10 +11,11 @@ Redmine::Plugin.register :redmine_qbo_tickets do
 
   # Customers live in redmine_qbo, appointments in redmine_qbo_calendar, and the receipt printer and its print
   # agent in redmine_qbo_labels (plugins load by name, so all three are registered by now). redmine_qbo 2026.11.28
-  # adds what's ticked on the customer page to the intake link
+  # adds what's ticked on the customer page to the intake link; redmine_qbo and redmine_qbo_calendar 2026.12.1 show the
+  # staff guide (doc/)
   {
-    redmine_qbo: ['2026.11.28', 'https://github.com/rickbarrette/redmine_qbo'],
-    redmine_qbo_calendar: ['2026.11.12', 'https://github.com/rickbarrette/redmine_qbo_calendar'],
+    redmine_qbo: ['2026.12.1', 'https://github.com/rickbarrette/redmine_qbo'],
+    redmine_qbo_calendar: ['2026.12.1', 'https://github.com/rickbarrette/redmine_qbo_calendar'],
     redmine_qbo_labels: ['2026.11.3', 'https://github.com/rickbarrette/redmine_qbo_labels']
   }.each do |plugin, (version, url)|
     begin
