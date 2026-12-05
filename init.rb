@@ -10,9 +10,10 @@ Redmine::Plugin.register :redmine_qbo_tickets do
   requires_redmine version_or_higher: '7.0.0'
 
   # Customers live in redmine_qbo, appointments in redmine_qbo_calendar, and the receipt printer and its print
-  # agent in redmine_qbo_labels (plugins load by name, so all three are registered by now)
+  # agent in redmine_qbo_labels (plugins load by name, so all three are registered by now). redmine_qbo 2026.11.28
+  # adds what's ticked on the customer page to the intake link
   {
-    redmine_qbo: ['2026.11.0', 'https://github.com/rickbarrette/redmine_qbo'],
+    redmine_qbo: ['2026.11.28', 'https://github.com/rickbarrette/redmine_qbo'],
     redmine_qbo_calendar: ['2026.11.12', 'https://github.com/rickbarrette/redmine_qbo_calendar'],
     redmine_qbo_labels: ['2026.11.3', 'https://github.com/rickbarrette/redmine_qbo_labels']
   }.each do |plugin, (version, url)|

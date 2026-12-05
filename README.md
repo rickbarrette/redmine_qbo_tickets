@@ -30,7 +30,7 @@ Prints a **key ticket** for an appointment ([redmine_qbo_calendar](https://githu
 For a vehicle dropped off without an appointment: **Print intake form** on a customer's page prints a ticket like the key ticket, for the key folder:
 
 * the customer's last name in big letters, under it **Vehicle intake**;
-* the customer, their phone and other plugins' lines. With [redmine_qbo_vehicles](https://github.com/rickbarrette/redmine_qbo_vehicles), tick a vehicle in the customer's list first and the form shows its **Vehicle** and **VIN**. The vehicle's own page has **Print intake form** too;
+* the customer, their phone and other plugins' lines. With [redmine_qbo_vehicles](https://github.com/rickbarrette/redmine_qbo_vehicles), tick a vehicle in the customer's list first and the form shows its **Vehicle** and **VIN**. The vehicle's own page has **Print intake form** too, and so does the customer page's **Add by QR Code** dialog (for a new vehicle, whatever is ticked);
 * the same **intake** fields and **intake notes** lines as the key ticket, all blank (there's no work order yet);
 * a QR code: with redmine_qbo_vehicles it opens the vehicle, or, with none ticked, adds one for the customer. Without it, it opens the customer;
 * when it was printed.
@@ -64,7 +64,7 @@ Made for the Star TSP143IIILAN (TSP100III series, 80mm paper).
 ## Requirements
 
 * Redmine 7
-* redmine_qbo 2026.11.0, redmine_qbo_calendar 2026.11.12 and redmine_qbo_labels 2026.11.3 or later
+* redmine_qbo 2026.11.28, redmine_qbo_calendar 2026.11.12 and redmine_qbo_labels 2026.11.3 or later
 * A Star TSP100III receipt printer on the network, and a computer on the same network that runs Docker, for the print agent
 
 ## Installation
@@ -89,7 +89,7 @@ Hook | Return
 `:qbo_tickets_details` | An array of `[label, value]` lines, shown under the customer, e.g. `[['Vehicle', '2019 Jeep Wrangler']]`. Called for every ticket; the context's `kind` is `'key'`, `'reminder'` or `'intake'`, so lines only the shop should see can be left off the customer's reminder
 `:qbo_tickets_qr` | `{ url:, caption: }` for the QR code of a key ticket or intake form (the first listener's; check `kind`). Without one, it opens the appointment (the customer, on intake forms). Not used on reminders
 
-Other plugins can put **Print intake form** on their own pages: when `RedmineQboTickets.intake_available?`, render `ticket_hooks/intake_link` with `customer:` and `params:` (e.g. `{ vehicle_id: 12 }`, given to the hooks). redmine_qbo_vehicles does this on a vehicle's page.
+Other plugins can put **Print intake form** on their own pages: when `RedmineQboTickets.intake_available?`, render `ticket_hooks/intake_link` with `customer:` and `params:` (e.g. `{ vehicle_id: 12 }`, given to the hooks), and `ticked: false` to leave out what's ticked on the customer page. redmine_qbo_vehicles does this on a vehicle's page; its Add by QR Code dialog gets it through its `:view_vehicles_add_qr_actions` hook.
 
 ## License
 
